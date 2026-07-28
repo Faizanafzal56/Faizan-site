@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Cricket Hub - Top 10 Modern Batsmen</title>
+    <style>
+        :root {
+            --bg-primary: #070b14;
+            --bg-secondary: #0f172a;
+            --bg-card: #141e33;
+            --accent-gold: #f59e0b;
+            --accent-gold-hover: #d97706;
+            --accent-neon: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(245, 158, 11, 0.2);
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(7, 11, 20, 0.92);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .hero {
+            height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 70px;
+            background: radial-gradient(circle at center, rgba(20, 30, 51, 0.6) 0%, rgba(7, 11, 20, 1) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: 0 auto;
+            padding: 50px 30px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 18px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .player-card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        .player-img-container {
+            width: 100%;
+            height: 250px;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .player-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .player-rank {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            z-index: 10;
+        }
+
+        .player-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .player-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .player-country {
+            font-size: 0.8rem;
+            color: var(--accent-neon);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .player-stats {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            background: rgba(7, 11, 20, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .player-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-top: auto;
+        }
+
+        footer {
+            background: var(--bg-primary);
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🏏 ModernCricket Elite</div>
+        <div class="nav-links">
+            <a href="#batsmen">Top 10 Batsmen</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Architects of <span>Modern Batting</span></h1>
+        <p>A meticulous curation of the elite active batsmen dominating international arenas across all three formats.</p>
+    </section>
+
+    <div class="container">
+        <section id="batsmen" class="category-section">
+            <h2 class="section-title">Top 10 Modern-Day Batsmen</h2>
+            <div class="grid-cards" id="batsmenGrid"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Modern Cricket Elite Hub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const modernBatsmen = [
+            { name: "Babar Azam", country: "Pakistan", stats: "Consistent Elite Rankings", desc: "Celebrated for possessing one of the most exquisite classical techniques in world cricket and elegant cover drives.", img: "Babar.png" },
+            { name: "Virat Kohli", country: "India", stats: "80+ International Centuries", desc: "Widely regarded as the premier modern chase master. Renowned for supreme fitness and intense competitive drive.", img: "Kohli.png" },
+            { name: "Steve Smith", country: "Australia", stats: "Prolific Test Accumulator", desc: "Defined by an unconventional yet extraordinarily effective batting stance and massive hunger for runs.", img: "Smith.png" },
+            { name: "Kane Williamson", country: "New Zealand", stats: "The Epitome of Composure", desc: "A cornerstone of the modern 'Fab Four'. Renowned for supreme temperament and textbook forward defenses.", img: "Williamson.png" },
+            { name: "Joe Root", country: "England", stats: "Master Class Test Scorer", desc: "Possesses a sublime sweep shot and an insatiable appetite for runs in the purest format of the game.", img: "Root.png" },
+            { name: "Rohit Sharma", country: "India", stats: "Multiple Double Centurion", desc: "An explosive opening batter famed for effortless pull shots and massive double hundreds in white-ball cricket.", img: "Rohit.png" },
+            { name: "Travis Head", country: "Australia", stats: "Big-Match Impact Player", desc: "A devastating left-handed counter-attacker known for thriving under immense pressure during tournament finals.", img: "Head.png" },
+            { name: "Daryl Mitchell", country: "New Zealand", stats: "Grit & Power-Hitting Specialist", desc: "Combines robust physical resilience with clean power-hitting in the crucial middle order.", img: "Daryl.png" },
+            { name: "Harry Brook", country: "England", stats: "Dynamic Test Innovator", desc: "A modern-day batting prodigy who takes aggressive intent and rapid scoring to unprecedented levels in Tests.", img: "Brook.png" },
+            { name: "Shubman Gill", country: "India", stats: "Next-Gen Global Phenom", desc: "Combines classical elegance with modern stroke variety, poised as a cornerstone for future international cricket.", img: "Gill.png" }
+        ];
+
+        function populateGrid(containerId, dataArray) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = dataArray.map((player, index) => {
+                return `
+                <div class="player-card">
+                    <div class="player-img-container">
+                        <div class="player-rank">RANK #${index + 1}</div>
+                        <img src="${player.img}" alt="${player.name}">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-name">${player.name}</div>
+                        <div class="player-country">${player.country}</div>
+                        <div class="player-stats">${player.stats}</div>
+                        <div class="player-desc">${player.desc}</div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            populateGrid('batsmenGrid', modernBatsmen);
+        });
+    </script>
+</body>
+</html>
